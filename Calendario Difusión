@@ -1,0 +1,12 @@
+create table inscripciones (
+  id uuid default gen_random_uuid() primary key,
+  actividad_id integer not null,
+  nombre text not null,
+  created_at timestamp with time zone default now()
+);
+
+alter table inscripciones enable row level security;
+
+create policy "lectura publica" on inscripciones for select using (true);
+create policy "insercion publica" on inscripciones for insert with check (true);
+create policy "eliminacion propia" on inscripciones for delete using (true);
